@@ -44,10 +44,26 @@ def main():
     ap.add_argument("--out", default="dataset")
     ap.add_argument("--mismatch", action="store_true", help="thu tập mismatch cho thí nghiệm E5")
     ap.add_argument("--only", nargs="*", default=None, help="chỉ thu các nhãn này")
+    ap.add_argument("--redo", nargs="*", default=None,
+                    help="chỉ thu lại đúng các file này, ví dụ: --redo dung_07 mo_03")
     args = ap.parse_args()
+    root = Path(args.out)
+
+    if args.redo:
+        for name in args.redo:
+            lab, k = name.rsplit("_", 1)
+            k = int(k)
+            split = "mismatch" if args.mismatch else ("train" if k <= N_TRAIN else "test")
+            d = root / split / lab
+            d.mkdir(parents=True, exist_ok=True)
+            path = d / f"{lab}_{k:02d}.wav"
+            y = record_one(f"[{split}] nói '{LABELS[lab]}' ({path.name}) - bấm Enter để ghi...")
+            sf.write(path, y, FS, subtype="PCM_16")
+            print("  ->", path)
+        print("Xong!")
+        return
 
     labels = {k: v for k, v in LABELS.items() if not args.only or k in args.only}
-    root = Path(args.out)
 
     for lab, vn in labels.items():
         if args.mismatch:

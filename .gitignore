@@ -6,3 +6,4 @@ figures/
 *.wav
 __pycache__/
 .ipynb_checkpoints/
+models/
