@@ -51,10 +51,21 @@ def main():
     ap.add_argument("--out", default="lab4_data/units")
     ap.add_argument("--takes", type=int, default=3)
     ap.add_argument("--only", nargs="*", default=None, help="chỉ thu các nhãn này (vd: moi hai)")
+    ap.add_argument("--redo", nargs="*", default=None,
+                    help="chỉ thu lại đúng các file này, ví dụ: --redo moi_02 hai_01")
     args = ap.parse_args()
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    if args.redo:
+        for name in args.redo:
+            lab, k = name.rsplit("_", 1)
+            path = out / f"{lab}_{int(k):02d}.wav"
+            y = record_one(f"nói '{UNITS[lab]}' ({path.name}) - bấm Enter rồi nói ngay...")
+            sf.write(path, y, FS, subtype="PCM_16")
+            print("  ->", path)
+        print("Xong!")
+        return
     for lab, vn in UNITS.items():
         if args.only and lab not in args.only:
             continue

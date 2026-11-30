@@ -70,3 +70,9 @@ Notebook tạo `audio_output/blind/S01.wav…` (tên ngẫu nhiên, cùng loudne
 ## Kết quả
 
 Sau khi chạy với dữ liệu thu âm: xem `results/` (TN1–TN4, so sánh G), `figures/` và ô "TÓM TẮT KẾT QUẢ LAB 4" cuối notebook.
+
+## Đánh giá ở mục G
+
+- **Tự động (đã dùng trong notebook):** `asr_eval.py` cho Whisper (`faster-whisper`, model *small*, offline) chép lại 9 file nghe mù và tính intelligibility = 1 − WER. Notebook gọi script này ở mục G; cần `pip install faster-whisper`.
+- **Người nghe (MOS):** mỗi người chạy `python rate_blind.py --listener <tên>` để nghe mù 9 file và chấm độ tự nhiên/liền mạch (1–5); kết quả ghi vào `ratings.csv`, chạy lại notebook để cập nhật bảng.
+- `record_units.py --redo moi_02 hai_01` để thu lại riêng từng file bị lỗi.
