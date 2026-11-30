@@ -10,7 +10,7 @@ Không dùng dịch vụ ASR trực tuyến hay mô hình end-to-end.
 ## Cấu trúc
 
 ```
-├── Lab2_MSSV.ipynb      # notebook chính (đổi MSSV thành mã số của bạn)
+├── Lab02_2251061829.ipynb  # notebook chính
 ├── record_dataset.py    # script thu âm 5 từ x 5 lần
 ├── requirements.txt
 ├── dataset/             # file WAV mono 16 kHz: dataset/<nhan>/<nhan>_01.wav ... _05.wav
@@ -30,7 +30,7 @@ pip install -r requirements.txt
 python record_dataset.py
 
 # 2. Chạy notebook từ đầu đến cuối
-jupyter notebook Lab2_MSSV.ipynb     # Kernel → Restart & Run All
+jupyter notebook Lab02_2251061829.ipynb     # Kernel → Restart & Run All
 ```
 
 Chia dữ liệu: 3 file đầu mỗi từ làm template, các file còn lại làm test (không trùng nhau).

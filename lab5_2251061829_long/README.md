@@ -21,5 +21,10 @@ Kết quả nằm ở `lab5_data/{clean,noise,separation}/`.
 ## Chạy
 `jupyter notebook Lab05_2251061829.ipynb` → Restart & Run All. Kết quả sinh ra ở `results/` (audio, figures, csv).
 
-## Việc cần làm tay
-Điền các chỗ "(điền sau khi nghe/xem bảng)" bằng nhận xét từ kết quả thật của bạn, rồi viết báo cáo 4–8 trang.
+## Ghi chú
+Các ô nhận xét trong notebook đã được điền theo kết quả thật; thu toàn bộ dữ liệu bằng một lệnh: `python record_all.py`.
+
+## Báo cáo
+
+`report_Lab05_2251061829_PhamDuyLong.docx` – báo cáo 7 trang (mục tiêu, dữ liệu, phương pháp, kết quả TN1–TN8, case study, kết luận), số liệu lấy từ lần chạy notebook trên dữ liệu thu thật.
+Lưu ý dữ liệu: hai file nhiễu thu bằng micro laptop bị bộ khử nhiễu hệ thống dập nên không dừng (phần lớn im lặng); điều này được phân tích trong báo cáo và notebook.
